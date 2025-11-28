@@ -1,0 +1,68 @@
+<!doctype html>
+<html class="h-full" lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/media/app/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Metronic - پنل مدیریت</title>
+  <meta name="description" content="" />
+  <meta
+    name="keywords"
+    content="keenthemes,react,material,kit,application,dashboard,admin,template"
+  />
+  <meta name="author" content="Metronic - Tailwind React Template" />
+
+  <style>
+		/* Load Vazirmatn font */
+		@font-face {
+			font-family: 'Vazirmatn';
+			src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+			font-weight: 500;
+			font-style: normal;
+			font-display: swap;
+		}
+
+		@font-face {
+			font-family: 'Vazirmatn';
+			src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+			font-weight: 700;
+			font-style: normal;
+			font-display: swap;
+		}
+
+		/* Apply globally */
+		body {
+			font-family: 'Vazirmatn', sans-serif;
+		}
+
+		body {
+			font-feature-settings: "ss01";
+		}
+
+		/* Dark mode background */
+		.dark body {
+			background-color: hsl(240 10% 4%);
+		}
+  </style>
+  <script>
+    (function() {
+      try {
+        const theme = localStorage.getItem('theme') || 'system';
+        const prefersDark = window.matchMedia(
+          '(prefers-color-scheme: dark)',
+        ).matches;
+        const isDarkMode =
+          theme === 'dark' || (theme === 'system' && prefersDark);
+        if (isDarkMode) document.documentElement.classList.add('dark');
+      } catch (e) {
+      }
+    })();
+  </script>
+</head>
+<body class="text-foreground bg-background flex h-full text-base antialiased">
+<div class="flex grow" id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
+
+ 
