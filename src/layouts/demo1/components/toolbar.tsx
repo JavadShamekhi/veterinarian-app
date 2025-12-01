@@ -3,8 +3,8 @@ import { useRole } from '@/auth/role-context.tsx';
 import { ChevronRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  MENU_SIDEBAR_DOCTORS,
-  MENU_SIDEBAR_PET_OWNER,
+  MENU_SIDEBAR_CLIENT,
+  MENU_SIDEBAR_VETERINARIAN,
 } from '@/config/menu.config';
 import { MenuItem } from '@/config/types';
 import { cn } from '@/lib/utils';
@@ -33,8 +33,8 @@ function ToolbarBreadcrumbs() {
   const { role } = useRole();
 
   const currentMenu = useMemo(() => {
-    if (role === 'veterinarian') return MENU_SIDEBAR_DOCTORS;
-    if (role === 'client') return MENU_SIDEBAR_PET_OWNER;
+    if (role === 'veterinarian') return MENU_SIDEBAR_VETERINARIAN;
+    if (role === 'client') return MENU_SIDEBAR_CLIENT;
     return [];
   }, [role]);
   const items: MenuItem[] = getBreadcrumb(currentMenu);
@@ -88,8 +88,8 @@ function ToolbarHeading({ title = '', description }: ToolbarHeadingProps) {
   const { role } = useRole();
 
   const currentMenu = useMemo(() => {
-    if (role === 'veterinarian') return MENU_SIDEBAR_DOCTORS;
-    if (role === 'client') return MENU_SIDEBAR_PET_OWNER;
+    if (role === 'veterinarian') return MENU_SIDEBAR_VETERINARIAN;
+    if (role === 'client') return MENU_SIDEBAR_CLIENT;
     return [];
   }, [role]);
   const item = getCurrentItem(currentMenu);

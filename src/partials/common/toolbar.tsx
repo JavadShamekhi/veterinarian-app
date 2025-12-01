@@ -2,8 +2,8 @@ import { ReactNode, useMemo } from 'react';
 import { useRole } from '@/auth/role-context.tsx';
 import { useLocation } from 'react-router';
 import {
-  MENU_SIDEBAR_DOCTORS,
-  MENU_SIDEBAR_PET_OWNER,
+  MENU_SIDEBAR_CLIENT,
+  MENU_SIDEBAR_VETERINARIAN,
 } from '@/config/menu.config';
 import { useMenu } from '@/hooks/use-menu';
 
@@ -25,8 +25,8 @@ const ToolbarPageTitle = ({ text }: { text?: string }) => {
   const { role } = useRole();
 
   const currentMenu = useMemo(() => {
-    if (role === 'veterinarian') return MENU_SIDEBAR_DOCTORS;
-    if (role === 'client') return MENU_SIDEBAR_PET_OWNER;
+    if (role === 'veterinarian') return MENU_SIDEBAR_VETERINARIAN;
+    if (role === 'client') return MENU_SIDEBAR_CLIENT;
     return [];
   }, [role]);
   const item = getCurrentItem(currentMenu);

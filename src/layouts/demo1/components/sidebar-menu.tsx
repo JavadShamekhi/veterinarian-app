@@ -4,8 +4,8 @@ import { JSX, useCallback, useMemo } from 'react';
 import { useRole } from '@/auth/role-context.tsx';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  MENU_SIDEBAR_DOCTORS,
-  MENU_SIDEBAR_PET_OWNER,
+  MENU_SIDEBAR_CLIENT,
+  MENU_SIDEBAR_VETERINARIAN,
 } from '@/config/menu.config';
 import { MenuConfig, MenuItem } from '@/config/types';
 import { cn } from '@/lib/utils';
@@ -26,8 +26,8 @@ export function SidebarMenu() {
   const { role } = useRole();
 
   const currentMenu = useMemo(() => {
-    if (role === 'veterinarian') return MENU_SIDEBAR_DOCTORS;
-    if (role === 'client') return MENU_SIDEBAR_PET_OWNER;
+    if (role === 'veterinarian') return MENU_SIDEBAR_VETERINARIAN;
+    if (role === 'client') return MENU_SIDEBAR_CLIENT;
     return [];
   }, [role]);
 

@@ -253,7 +253,7 @@ export function SearchDialog({ trigger }: { trigger: ReactNode }) {
               value={searchInput}
               className="ps-6 outline-none! ring-0! shadow-none! border-0"
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search..."
+              placeholder="جستجو..."
             />
           </div>
         </DialogHeader>

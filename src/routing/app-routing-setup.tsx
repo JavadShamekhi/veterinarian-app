@@ -92,6 +92,8 @@ import {
   StoreClientPage,
   WishlistPage,
 } from '@/pages/store-client';
+import { ClientRouting } from '@/routing/client-routing.tsx';
+import { VeterinarianRouting } from '@/routing/veterinarian-routing.tsx';
 import { Navigate, Route, Routes } from 'react-router';
 
 export function AppRoutingSetup() {
@@ -101,6 +103,13 @@ export function AppRoutingSetup() {
         <Route element={<Demo1Layout />}>
           <Route path="/" element={<DefaultPage />} />
           <Route path="/dark-sidebar" element={<Demo1DarkSidebarPage />} />
+
+          {/* 1. If URL starts with /veterinarian -> Use VeterinarianRouting */}
+          <Route path="veterinarian/*" element={<VeterinarianRouting />} />
+
+          {/* 2. If URL starts with /client -> Use ClientRouting */}
+          <Route path="client/*" element={<ClientRouting />} />
+
           <Route
             path="/public-profile/profiles/default/"
             element={<ProfileDefaultPage />}

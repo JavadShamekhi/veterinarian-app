@@ -59,135 +59,137 @@ import {
 import { type MenuConfig } from './types';
 
 // Sidebar menu for Doctors
-export const MENU_SIDEBAR_DOCTORS: MenuConfig = [
+export const MENU_SIDEBAR_VETERINARIAN: MenuConfig = [
   { heading: 'خانه' },
   {
     title: 'داشبورد',
     icon: LayoutGrid,
-    path: '',
+    path: '/veterinarian/dashboard',
   },
   { heading: 'درخواست های ویزیت آنلاین' },
   {
     title: 'تیکت‌ها',
     icon: MessageCircle,
-    path: '',
+    path: '/veterinarian/tickets',
   },
 
   { heading: 'نوبت‌دهی و تقویم' },
   {
     title: 'نوبت‌دهی',
     icon: Calendar,
-    path: '',
+    path: '/veterinarian/appointments',
   },
 
   { heading: 'پروفایل من' },
   {
     title: 'پروفایل دامپزشک',
     icon: UserCircle,
-    path: '',
+    path: '/veterinarian/profile',
   },
 
   { heading: 'خدمات و تعرفه‌ها' },
   {
     title: 'تعرفه‌ها',
     icon: DollarSign,
-    path: '',
+    path: '/veterinarian/services',
   },
 
   { heading: 'مالی و کیف پول' },
   {
     title: 'امور مالی',
     icon: Wallet,
-    path: '',
+    path: '/veterinarian/wallet',
   },
 
+  { heading: 'مدیریت و پشتیبانی' },
   {
     title: 'نظرات',
     icon: Star,
-    path: '',
+    path: '/veterinarian/reviews',
   },
 
   {
     title: 'تنظیمات',
     icon: Settings,
-    path: '',
+    path: '/veterinarian/settings',
   },
 
   {
     title: 'راهنما و پشتیبانی',
     icon: HelpCircle,
-    path: '',
+    path: '/veterinarian/help',
   },
 ];
 
 // Sidebar Menu for Pet Owners
-export const MENU_SIDEBAR_PET_OWNER: MenuConfig = [
+export const MENU_SIDEBAR_CLIENT: MenuConfig = [
   { heading: 'خانه' },
   {
     title: 'داشبورد',
     icon: LayoutGrid,
-    path: '',
+    path: '/client/dashboard',
   },
 
   { heading: 'پت‌ها' },
   {
     title: 'پت‌های من',
     icon: PawPrint,
-    path: '',
+    path: '/client/pets',
   },
 
   { heading: 'مشاوره آنلاین' },
   {
     title: 'درخواست ویزیت آنلاین',
     icon: MessageCircle,
-    path: '',
+    path: '/client/online-visit',
   },
 
   { heading: 'نوبت‌های دهی' },
   {
     title: 'نوبت‌ های من',
     icon: Calendar,
-    path: '',
+    path: '/client/appointments',
   },
 
   { heading: 'جستجوی دامپزشک' },
   {
     title: 'دامپزشکان',
     icon: Search,
-    path: '',
+    path: '/client/vets',
   },
 
   { heading: 'ویزیت‌ها' },
   {
     title: 'ویزیت‌های من',
     icon: Stethoscope,
-    path: '',
+    path: '/client/visits',
   },
 
   { heading: 'پرداخت‌ها و کیف پول' },
   {
     title: 'امور مالی',
     icon: Wallet,
-    path: '',
+    path: '/client/wallet',
   },
 
   { heading: 'پروفایل' },
   {
     title: 'پروفایل من',
     icon: UserCircle,
-    path: '',
+    path: '/client/profile',
   },
 
+  { heading: 'مدیریت' },
   {
     title: 'تنظیمات',
     icon: Settings,
-    path: '',
+    path: '/client/settings',
   },
 
   {
     title: 'راهنما و پشتیبانی',
     icon: HelpCircle,
-    path: '',
+    path: '/client/help',
   },
 ];
 

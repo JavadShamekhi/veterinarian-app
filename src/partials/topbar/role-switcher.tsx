@@ -7,7 +7,7 @@ import {
   ShieldCheck,
   Stethoscope,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
@@ -27,6 +27,7 @@ interface RoleItem {
 
 export function RoleSwitcherDropdown({ trigger }: { trigger: ReactNode }) {
   const { role, switchRole } = useRole();
+  const navigate = useNavigate();
 
   const items: RoleItem[] = [
     {
@@ -55,6 +56,18 @@ export function RoleSwitcherDropdown({ trigger }: { trigger: ReactNode }) {
   const handleSwitch = (newRole: 'admin' | 'veterinarian' | 'client') => {
     if (role !== newRole) {
       switchRole(newRole);
+
+      if (newRole === 'client') {
+        navigate('/client/dashboard');
+      } else if (newRole === 'veterinarian') {
+        navigate('/veterinarian/dashboard');
+      } else if (newRole === 'admin') {
+        navigate('/');
+      }
+
+      setTimeout(() => {
+        window.location.reload();
+      }, 50);
     }
   };
 

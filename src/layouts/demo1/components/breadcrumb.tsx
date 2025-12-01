@@ -3,8 +3,8 @@ import { useRole } from '@/auth/role-context.tsx';
 import { ChevronRight } from 'lucide-react';
 import { useLocation } from 'react-router';
 import {
-  MENU_SIDEBAR_DOCTORS,
-  MENU_SIDEBAR_PET_OWNER,
+  MENU_SIDEBAR_CLIENT,
+  MENU_SIDEBAR_VETERINARIAN,
 } from '@/config/menu.config';
 import { MenuItem } from '@/config/types';
 import { cn } from '@/lib/utils';
@@ -16,8 +16,8 @@ export function Breadcrumb() {
   const { role } = useRole();
 
   const currentMenu = useMemo(() => {
-    if (role === 'veterinarian') return MENU_SIDEBAR_DOCTORS;
-    if (role === 'client') return MENU_SIDEBAR_PET_OWNER;
+    if (role === 'veterinarian') return MENU_SIDEBAR_VETERINARIAN;
+    if (role === 'client') return MENU_SIDEBAR_CLIENT;
     return [];
   }, [role]);
   const items: MenuItem[] = getBreadcrumb(currentMenu);
