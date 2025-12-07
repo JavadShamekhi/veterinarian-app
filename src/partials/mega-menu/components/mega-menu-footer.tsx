@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
 import { NavigationMenuLink } from '@/components/ui/navigation-menu';
 
 const MegaMenuFooter = () => {
@@ -13,12 +11,19 @@ const MegaMenuFooter = () => {
           Take your docs to the next level of Metronic
         </div>
       </div>
-      <NavigationMenuLink>
-        <Button variant="mono" asChild>
-          <Link to="https://keenthemes.com/metronic" target="_blank">
-            Read Documentation
-          </Link>
-        </Button>
+      <NavigationMenuLink asChild>
+        {/*<Button variant="mono" asChild>*/}
+        {/*  <Link to="https://keenthemes.com/metronic" target="_blank">*/}
+        {/*    Read Documentation*/}
+        {/*  </Link>*/}
+        {/*</Button>*/}
+        <a
+          href="https://keenthemes.com/metronic"
+          target="_blank"
+          className="px-4 py-2 rounded-md bg-mono text-white"
+        >
+          Read Documentation
+        </a>
       </NavigationMenuLink>
     </div>
   );

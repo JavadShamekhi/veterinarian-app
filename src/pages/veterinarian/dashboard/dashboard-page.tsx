@@ -1,5 +1,5 @@
 import { Calendar, Clock, MessageCircle, Star, TrendingUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/button.tsx';
 
 // Mock Data
 const stats = {

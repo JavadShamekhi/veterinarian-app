@@ -1,5 +1,5 @@
 import { VeterinarianAppointmentsPage } from '@/pages/veterinarian/appointments/appointments-page.tsx';
-import { VeterinarianDashboardPage } from '@/pages/veterinarian/dashboard-page.tsx';
+import { VeterinarianDashboardPage } from '@/pages/veterinarian/dashboard/dashboard-page.tsx';
 import { VeterinerianHelpPage } from '@/pages/veterinarian/help/help-page.tsx';
 import { VeterinarianProfilePage } from '@/pages/veterinarian/profile/profile-page.tsx';
 import { VeterinarianReviewsPage } from '@/pages/veterinarian/reviews/reviews-page.tsx';
