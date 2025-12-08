@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '@/auth/context/auth-context';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, Check, MoveLeft } from 'lucide-react';
+import { AlertCircle, Check, LoaderCircleIcon, MoveLeft } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
@@ -16,7 +16,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { LoaderCircleIcon } from 'lucide-react';
 import {
   getResetRequestSchema,
   ResetRequestSchemaType,
@@ -56,17 +55,17 @@ export function ResetPasswordPage() {
 
       // Set success message
       setSuccessMessage(
-        `Password reset link sent to ${values.email}! Please check your inbox and spam folder.`,
+        `لینک بازنشانی گذرواژه به ${values.email}! لطفاً صندوق ورودی و پوشه اسپم خود را بررسی کنید.`,
       );
 
       // Reset form
       form.reset();
     } catch (err) {
-      console.error('Password reset request error:', err);
+      console.error('خطا در درخواست بازنشانی گذرواژه:', err);
       setError(
         err instanceof Error
-          ? `Error: ${err.message}. Please ensure your email is correct and try again.`
-          : 'An unexpected error occurred. Please try again or contact support.',
+          ? `خطا: ${err.message}. لطفاً مطمئن شوید ایمیل شما صحیح است و دوباره تلاش کنید.`
+          : 'یک خطای غیرمنتظره رخ داد. لطفاً دوباره تلاش کنید یا با پشتیبانی تماس بگیرید.',
       );
     } finally {
       setIsProcessing(false);
@@ -79,10 +78,10 @@ export function ResetPasswordPage() {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
           <div className="text-center space-y-2">
             <h1 className="text-2xl font-bold tracking-tight">
-              Reset Password
+              بازنشانی رمز عبور
             </h1>
             <p className="text-sm text-muted-foreground">
-              Enter your email to receive a password reset link
+              ایمیل خود را وارد کنید تا لینک بازنشانی گذرواژه برای شما ارسال شود
             </p>
           </div>
 
@@ -110,7 +109,7 @@ export function ResetPasswordPage() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>ایمیل</FormLabel>
                   <FormControl>
                     <Input
                       placeholder="your.email@example.com"
@@ -127,10 +126,11 @@ export function ResetPasswordPage() {
             <Button type="submit" className="w-full" disabled={isProcessing}>
               {isProcessing ? (
                 <span className="flex items-center gap-2">
-                  <LoaderCircleIcon className="h-4 w-4 animate-spin" /> Sending Link...
+                  <LoaderCircleIcon className="h-4 w-4 animate-spin" /> در حال
+                  فرستادن لینک...
                 </span>
               ) : (
-                'Send Reset Link'
+                'فرستادن لینک بازنشانی'
               )}
             </Button>
           </div>
@@ -140,7 +140,7 @@ export function ResetPasswordPage() {
               to="/auth/signin"
               className="inline-flex items-center gap-2 text-sm font-semibold text-accent-foreground hover:underline hover:underline-offset-2"
             >
-              <MoveLeft className="size-3.5 opacity-70" /> Back to Sign In
+              <MoveLeft className="size-3.5 opacity-70" /> بازگشت به صفحه ورود
             </Link>
           </div>
         </form>

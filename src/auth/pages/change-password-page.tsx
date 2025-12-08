@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/auth/context/auth-context';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, Check, Eye, EyeOff } from 'lucide-react';
+import {
+  AlertCircle,
+  Check,
+  Eye,
+  EyeOff,
+  LoaderCircleIcon,
+} from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
@@ -15,7 +21,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { LoaderCircleIcon } from 'lucide-react';
 import {
   getNewPasswordSchema,
   NewPasswordSchemaType,
@@ -53,7 +58,7 @@ export function ChangePasswordPage() {
         // Token is valid and has been processed by Supabase
         console.log('Password recovery mode activated');
         setTokenValid(true);
-        setSuccessMessage('You can now set your new password');
+        setSuccessMessage('اکنون می‌توانید گذرواژه جدید خود را تعیین کنید');
       }
     });
 
@@ -100,7 +105,7 @@ export function ChangePasswordPage() {
       }
 
       // Set success message
-      setSuccessMessage('Password changed successfully!');
+      setSuccessMessage('گذرواژه با موفقیت تغییر یافت!');
 
       // Reset form
       form.reset();
@@ -110,11 +115,11 @@ export function ChangePasswordPage() {
         navigate('/auth/signin');
       }, 2000);
     } catch (err) {
-      console.error('Password reset error:', err);
+      console.error('خطا در بازنشانی گذرواژه:', err);
       setError(
         err instanceof Error
           ? err.message
-          : 'An unexpected error occurred. Please try again.',
+          : 'یک خطای غیرمنتظره رخ داد. لطفاً دوباره تلاش کنید.',
       );
     } finally {
       setIsProcessing(false);
@@ -125,30 +130,38 @@ export function ChangePasswordPage() {
     return (
       <div className="max-w-md mx-auto space-y-5">
         <div className="text-center space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight">Reset Password</h1>
+          <h1 className="text-2xl font-bold tracking-tight">
+            بازنشانی رمز عبور
+          </h1>
           <p className="text-sm text-muted-foreground">
-            You need a valid reset link to change your password
+            برای تغییر گذرواژه نیاز به لینک بازنشانی معتبر دارید
           </p>
         </div>
 
         <div className="bg-muted/50 p-4 rounded-lg border border-border">
-          <h3 className="font-medium mb-2">How to reset your password:</h3>
+          <h3 className="font-medium mb-2">
+            چگونه گذرواژه خود را بازنشانی کنیم:
+          </h3>
           <ol className="list-decimal ms-4 text-sm space-y-1 text-muted-foreground">
-            <li>Request a password reset link via email</li>
-            <li>Check your email inbox and spam folder</li>
-            <li>Click the reset link in the email you receive</li>
-            <li>Create a new password on the page that opens</li>
+            <li>درخواست لینک بازنشانی گذرواژه از طریق ایمیل</li>
+            <li>صندوق ورودی و پوشه اسپم ایمیل خود را بررسی کنید</li>
+            <li>
+              روی لینک بازنشانی موجود در ایمیلی که دریافت کرده‌اید کلیک کنید
+            </li>
+            <li>گذرواژه جدید خود را در صفحه‌ای که باز می‌شود ایجاد کنید</li>
           </ol>
         </div>
 
         <Button asChild className="w-full">
-          <Link to="/auth/request-reset">Request a Reset Link</Link>
+          <Link to="/auth/request-reset">درخواست لینک بازنشانی</Link>
         </Button>
 
         <div className="text-center text-sm">
-          <span className="text-muted-foreground">Remember your password?</span>{' '}
+          <span className="text-muted-foreground">
+            گذرواژه خود را به یاد دارید؟
+          </span>{' '}
           <Link to="/auth/signin" className="text-primary hover:underline">
-            Sign In
+            ورود به حساب کاربری
           </Link>
         </div>
       </div>
@@ -161,10 +174,10 @@ export function ChangePasswordPage() {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <div className="text-center space-y-2">
             <h1 className="text-2xl font-bold tracking-tight">
-              Set New Password
+              تعیین گذرواژه جدید
             </h1>
             <p className="text-muted-foreground">
-              Create a strong password for your account
+              یک گذرواژه قوی برای حساب خود ایجاد کنید
             </p>
           </div>
 
@@ -192,10 +205,10 @@ export function ChangePasswordPage() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>New Password</FormLabel>
+                  <FormLabel>گذرواژه جدید</FormLabel>
                   <div className="relative">
                     <Input
-                      placeholder="Create a strong password"
+                      placeholder="یک گذرواژه قوی ایجاد کنید"
                       type={passwordVisible ? 'text' : 'password'}
                       autoComplete="new-password"
                       {...field}
@@ -205,7 +218,7 @@ export function ChangePasswordPage() {
                       variant="ghost"
                       mode="icon"
                       onClick={() => setPasswordVisible(!passwordVisible)}
-                      className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                      className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                     >
                       {passwordVisible ? (
                         <EyeOff className="h-4 w-4" />
@@ -224,10 +237,10 @@ export function ChangePasswordPage() {
               name="confirmPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Confirm Password</FormLabel>
+                  <FormLabel>تأیید گذرواژه</FormLabel>
                   <div className="relative">
                     <Input
-                      placeholder="Verify your password"
+                      placeholder="گذرواژه خود را تأیید کنید"
                       type={confirmPasswordVisible ? 'text' : 'password'}
                       autoComplete="new-password"
                       {...field}
@@ -239,7 +252,7 @@ export function ChangePasswordPage() {
                       onClick={() =>
                         setConfirmPasswordVisible(!confirmPasswordVisible)
                       }
-                      className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                      className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                     >
                       {confirmPasswordVisible ? (
                         <EyeOff className="h-4 w-4" />
@@ -257,16 +270,17 @@ export function ChangePasswordPage() {
           <Button type="submit" className="w-full" disabled={isProcessing}>
             {isProcessing ? (
               <span className="flex items-center gap-2">
-                <LoaderCircleIcon className="h-4 w-4" /> Updating Password...
+                <LoaderCircleIcon className="h-4 w-4" /> درحال بروزرسانی
+                گذرواژه...
               </span>
             ) : (
-              'Reset Password'
+              'بازنشانی گذرواژه'
             )}
           </Button>
 
           <div className="text-center text-sm">
             <Link to="/auth/signin" className="text-primary hover:underline">
-              Back to Sign In
+              بازگشت به صفحه ورود
             </Link>
           </div>
         </form>

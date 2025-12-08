@@ -2,7 +2,13 @@ import { useEffect, useState } from 'react';
 import { SupabaseAdapter } from '@/auth/adapters/supabase-adapter';
 import { useAuth } from '@/auth/context/auth-context';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, Check, Eye, EyeOff } from 'lucide-react';
+import {
+  AlertCircle,
+  Check,
+  Eye,
+  EyeOff,
+  LoaderCircleIcon,
+} from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Alert, AlertIcon, AlertTitle } from '@/components/ui/alert';
@@ -19,7 +25,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Icons } from '@/components/common/icons';
 import { getSigninSchema, SigninSchemaType } from '../forms/signin-schema';
-import { LoaderCircleIcon } from 'lucide-react';
 
 export function SignInPage() {
   const [searchParams] = useSearchParams();
@@ -39,7 +44,7 @@ export function SignInPage() {
 
     if (pwdReset === 'success') {
       setSuccessMessage(
-        'Your password has been successfully reset. You can now sign in with your new password.',
+        'رمز عبور شما با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید.',
       );
     }
 
@@ -47,24 +52,24 @@ export function SignInPage() {
       switch (errorParam) {
         case 'auth_callback_failed':
           setError(
-            errorDescription || 'Authentication failed. Please try again.',
+            errorDescription || 'خطا در احراز هویت. لطفا مجدد تلاش کنید.',
           );
           break;
         case 'auth_callback_error':
           setError(
             errorDescription ||
-              'An error occurred during authentication. Please try again.',
+              'خطایی در فرایند احراز هویت رخ داد. لطفاً دوباره تلاش کنید.',
           );
           break;
         case 'auth_token_error':
           setError(
             errorDescription ||
-              'Failed to set authentication session. Please try again.',
+              'ذخیره‌سازی نشست احراز هویت انجام نشد. لطفاً دوباره تلاش کنید.',
           );
           break;
         default:
           setError(
-            errorDescription || 'Authentication error. Please try again.',
+            errorDescription || 'خطای احراز هویت. لطفاً دوباره تلاش کنید.',
           );
           break;
       }
@@ -89,7 +94,7 @@ export function SignInPage() {
 
       // Simple validation
       if (!values.email.trim() || !values.password) {
-        setError('Email and password are required');
+        setError('وارد کردن ایمیل و گذرواژه ضروری است');
         return;
       }
 
@@ -102,11 +107,11 @@ export function SignInPage() {
       // Use navigate for navigation
       navigate(nextPath);
     } catch (err) {
-      console.error('Unexpected sign-in error:', err);
+      console.error('خطای غیرمنتظره در فرایند ورود:', err);
       setError(
         err instanceof Error
           ? err.message
-          : 'An unexpected error occurred. Please try again.',
+          : 'یک خطای غیرمنتظره رخ داد. لطفاً دوباره تلاش کنید.',
       );
     } finally {
       setIsProcessing(false);
@@ -134,11 +139,11 @@ export function SignInPage() {
 
       // The browser will be redirected automatically
     } catch (err) {
-      console.error('Google sign-in error:', err);
+      console.error('خطای ورود با گوگل:', err);
       setError(
         err instanceof Error
           ? err.message
-          : 'Failed to sign in with Google. Please try again.',
+          : 'ورود با گوگل انجام نشد. لطفاً دوباره تلاش کنید.',
       );
       setIsGoogleLoading(false);
     }
@@ -151,9 +156,11 @@ export function SignInPage() {
         className="block w-full space-y-5"
       >
         <div className="text-center space-y-1 pb-3">
-          <h1 className="text-2xl font-semibold tracking-tight">Sign In</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            ورود به حساب کاربری
+          </h1>
           <p className="text-sm text-muted-foreground">
-            Welcome back! Log in with your credentials.
+            خوش آمدید! لطفا اطلاعات خود را وارد کنید.
           </p>
         </div>
 
@@ -162,8 +169,8 @@ export function SignInPage() {
             <AlertCircle className="text-primary" />
           </AlertIcon>
           <AlertTitle className="text-accent-foreground">
-            Use <strong>demo@kt.com</strong> username and {` `}
-            <strong>demo123</strong> password for demo access.
+            از نام کاربری <strong>demo@kt.com</strong> و رمز عبور {` `}
+            <strong>demo123</strong> برای دسترسی دمو استفاده کنید.
           </AlertTitle>
         </Alert>
 
@@ -176,12 +183,12 @@ export function SignInPage() {
           >
             {isGoogleLoading ? (
               <span className="flex items-center gap-2">
-                <LoaderCircleIcon className="size-4! animate-spin" /> Signing in with
-                Google...
+                <LoaderCircleIcon className="size-4! animate-spin" /> در حال
+                اتصال با گوگل...
               </span>
             ) : (
               <>
-                <Icons.googleColorful className="size-5!" /> Sign in with Google
+                <Icons.googleColorful className="size-5!" /> ورود با گوگل
               </>
             )}
           </Button>
@@ -192,7 +199,7 @@ export function SignInPage() {
             <span className="w-full border-t" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-background px-2 text-muted-foreground">or</span>
+            <span className="bg-background px-2 text-muted-foreground">یا</span>
           </div>
         </div>
 
@@ -223,9 +230,9 @@ export function SignInPage() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>ایمیل</FormLabel>
               <FormControl>
-                <Input placeholder="Your email" {...field} />
+                <Input placeholder="name@example.com" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -238,11 +245,11 @@ export function SignInPage() {
           render={({ field }) => (
             <FormItem>
               <div className="flex justify-between items-center gap-2.5">
-                <FormLabel>Password</FormLabel>
+                <FormLabel>رمز عبور</FormLabel>
               </div>
               <div className="relative">
                 <Input
-                  placeholder="Your password"
+                  placeholder="********"
                   type={passwordVisible ? 'text' : 'password'} // Toggle input type
                   {...field}
                 />
@@ -251,7 +258,7 @@ export function SignInPage() {
                   variant="ghost"
                   mode="icon"
                   onClick={() => setPasswordVisible(!passwordVisible)}
-                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                  className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                 >
                   {passwordVisible ? (
                     <EyeOff className="text-muted-foreground" />
@@ -279,14 +286,14 @@ export function SignInPage() {
                     />
                   </FormControl>
                   <FormLabel className="text-sm font-normal cursor-pointer">
-                    Remember me
+                    مرا به خاطر بسپار
                   </FormLabel>
                 </div>
                 <Link
                   to="/auth/reset-password"
                   className="text-sm font-semibold text-foreground hover:text-primary"
                 >
-                  Forgot Password?
+                  فراموشی رمز عبور؟
                 </Link>
               </div>
             </FormItem>
@@ -296,20 +303,21 @@ export function SignInPage() {
         <Button type="submit" className="w-full" disabled={isProcessing}>
           {isProcessing ? (
             <span className="flex items-center gap-2">
-              <LoaderCircleIcon className="h-4 w-4 animate-spin" /> Loading...
+              <LoaderCircleIcon className="h-4 w-4 animate-spin" /> در حال
+              ورود...
             </span>
           ) : (
-            'Sign In'
+            'ورود به پنل'
           )}
         </Button>
 
         <div className="text-center text-sm text-muted-foreground">
-          Don't have an account?{' '}
+          حساب کاربری ندارید؟{' '}
           <Link
             to="/auth/signup"
             className="text-sm font-semibold text-foreground hover:text-primary"
           >
-            Sign Up
+            ثبت نام کنید
           </Link>
         </div>
       </form>

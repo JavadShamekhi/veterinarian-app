@@ -1,7 +1,13 @@
 import { useState } from 'react';
 import { useAuth } from '@/auth/context/auth-context';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, Check, Eye, EyeOff } from 'lucide-react';
+import {
+  AlertCircle,
+  Check,
+  Eye,
+  EyeOff,
+  LoaderCircleIcon,
+} from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import { Alert, AlertIcon, AlertTitle } from '@/components/ui/alert';
@@ -16,7 +22,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { LoaderCircleIcon } from 'lucide-react';
 import { getSignupSchema, SignupSchemaType } from '../forms/signup-schema';
 
 export function SignUpPage() {
@@ -56,7 +61,7 @@ export function SignUpPage() {
 
       // Set success message and metadata
       setSuccessMessage(
-        'Registration successful! Please check your email to confirm your account.',
+        'ثبت‌نام با موفقیت انجام شد! لطفاً برای تأیید حساب، ایمیل خود را بررسی کنید.',
       );
 
       // After successful registration, you might want to update the user profile
@@ -67,11 +72,11 @@ export function SignUpPage() {
         navigate('/auth/signin');
       }, 3000);
     } catch (err) {
-      console.error('Registration error:', err);
+      console.error('خطای ثبت‌نام:', err);
       setError(
         err instanceof Error
           ? err.message
-          : 'An unexpected error occurred during registration. Please try again.',
+          : 'یک خطای غیرمنتظره در فرایند ثبت‌نام رخ داد. لطفاً دوباره تلاش کنید.',
       );
     } finally {
       setIsProcessing(false);
@@ -85,9 +90,11 @@ export function SignUpPage() {
         className="block w-full space-y-5"
       >
         <div className="text-center space-y-1 pb-3">
-          <h1 className="text-2xl font-semibold tracking-tight">Sign Up</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            ایجاد حساب کاربری
+          </h1>
           <p className="text-sm text-muted-foreground">
-            Create your account to get started
+            برای شروع استفاده از خدمات، لطفا ثبت نام کنید.
           </p>
         </div>
 
@@ -118,9 +125,9 @@ export function SignUpPage() {
           name="firstName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>First Name</FormLabel>
+              <FormLabel>نام</FormLabel>
               <FormControl>
-                <Input placeholder="Enter your first name" {...field} />
+                <Input placeholder="نام خود را وارد کنید" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -132,9 +139,9 @@ export function SignUpPage() {
           name="lastName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Last Name</FormLabel>
+              <FormLabel>نام خانوادگی</FormLabel>
               <FormControl>
-                <Input placeholder="Enter your last name" {...field} />
+                <Input placeholder="نام خانوادگی خود را وارد کنید" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -146,13 +153,9 @@ export function SignUpPage() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>ایمیل</FormLabel>
               <FormControl>
-                <Input
-                  placeholder="Your email address"
-                  type="email"
-                  {...field}
-                />
+                <Input placeholder="example@mail.com" type="email" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -164,10 +167,10 @@ export function SignUpPage() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>رمز عبور</FormLabel>
               <div className="relative">
                 <Input
-                  placeholder="Create a password"
+                  placeholder="رمز عبور خود را وارد کنید"
                   type={passwordVisible ? 'text' : 'password'}
                   {...field}
                 />
@@ -176,7 +179,7 @@ export function SignUpPage() {
                   variant="ghost"
                   mode="icon"
                   onClick={() => setPasswordVisible(!passwordVisible)}
-                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                  className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                 >
                   {passwordVisible ? (
                     <EyeOff className="h-4 w-4 text-muted-foreground" />
@@ -195,10 +198,10 @@ export function SignUpPage() {
           name="confirmPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Confirm Password</FormLabel>
+              <FormLabel>تکرار رمز عبور</FormLabel>
               <div className="relative">
                 <Input
-                  placeholder="Confirm your password"
+                  placeholder="رمز عبور را مجدد وارد کنید"
                   type={confirmPasswordVisible ? 'text' : 'password'}
                   {...field}
                 />
@@ -209,7 +212,7 @@ export function SignUpPage() {
                   onClick={() =>
                     setConfirmPasswordVisible(!confirmPasswordVisible)
                   }
-                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                  className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                 >
                   {confirmPasswordVisible ? (
                     <EyeOff className="h-4 w-4 text-muted-foreground" />
@@ -236,13 +239,14 @@ export function SignUpPage() {
               </FormControl>
               <div className="space-y-1 leading-none">
                 <FormLabel className="text-sm text-muted-foreground">
-                  I agree to the and{' '}
+                  با{' '}
                   <Link
                     to="#"
                     className="text-sm font-semibold text-foreground hover:text-primary"
                   >
-                    Privacy Policy
-                  </Link>
+                    قوانین و مقررات
+                  </Link>{' '}
+                  و استفاده از خدمات موافقم.
                 </FormLabel>
                 <FormMessage />
               </div>
@@ -253,20 +257,21 @@ export function SignUpPage() {
         <Button type="submit" className="w-full" disabled={isProcessing}>
           {isProcessing ? (
             <span className="flex items-center gap-2">
-              <LoaderCircleIcon className="h-4 w-4 animate-spin" /> Creating account...
+              <LoaderCircleIcon className="h-4 w-4 animate-spin" /> در حال ثبت
+              نام...
             </span>
           ) : (
-            'Create Account'
+            'ایجاد حساب کاربری'
           )}
         </Button>
 
         <div className="text-center text-sm text-muted-foreground">
-          Already have an account?{' '}
+          قبلا ثبت نام کرده اید؟{' '}
           <Link
             to="/auth/signin"
             className="text-sm font-semibold text-foreground hover:text-primary"
           >
-            Sign In
+            وارد شوید
           </Link>
         </div>
       </form>
